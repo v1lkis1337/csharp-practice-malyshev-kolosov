@@ -31,7 +31,7 @@
 | КТ1 | [Утверждение команды и темы](https://github.com/ithub-csharp-2026-autumn/practice-hub/discussions/12#discussioncomment-20446294) отмечено как ответ | День 2 | 15.12.2026 | 16.12.2026 | Выполнено |
 | Занятие 2 | Обсудить репозиторий и план | День 3 | 16.12.2026 | 16.12.2026 | Проведено |
 | КТ2 | Настроить репозиторий, права и защиту веток, [сообщить ссылку](https://github.com/ithub-csharp-2026-autumn/practice-hub/discussions/12#discussioncomment-20460903) | День 3 | 16.12.2026 | 16.12.2026 | Выполнено |
-| КТ3 | Получить одобрения и влить [план №1](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/1) | День 3 | 16.12.2026 | — | Одобрения получены, PR открыт |
+| КТ3 | Получить одобрения и влить [план №1](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/1) | День 3 | 16.12.2026 | 18.12.2026 | [Выполнено](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/commit/28f7b74d91ae76588dfcb3ee3a3cdd7acf6ae57e) |
 | Занятие 3 | Разобрать план, истории и архитектуру | День 5 | 18.12.2026 | 18.12.2026 | Разбор состоялся |
 | КТ4 | Влить [истории №2](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/2) и [архитектуру №3](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/3) | День 5 | 18.12.2026 | — | В работе |
 | КТ5 | Влить скелет решения, проверить CI | День 6 | 21.12.2026 | — | В плане |
@@ -61,12 +61,13 @@
 - [x] @v1lkis1337 — настроить protect-main, keep-branches и слияние только через merge commit. Отправить приглашения @mmr1337 и @sa-teach.
 - [x] @v1lkis1337 — проверить принятие приглашений и запросить ревью плана у @mmr1337 и @sa-teach.
 - [x] @mmr1337 — проверить план. @v1lkis1337 — внести замечания по датам и получить одобрение @sa-teach.
-- [ ] @v1lkis1337 — влить PR №1 через Create a merge commit и сохранить ветку.
+- [x] @v1lkis1337 — влить PR №1 через Create a merge commit и сохранить ветку.
 
 ### День 4 — 17.12.2026
 
-- [ ] @v1lkis1337 — описать US-01–05, @mmr1337 — US-06–10. Для каждой указать критерии «Дано / Когда / Тогда».
-- [ ] @v1lkis1337 — собрать в docs/stories 29 сценариев с именами тестов и матрицей US → TS → тест. @mmr1337 — проверить ошибки и крайние случаи, одобрить PR.
+- [x] @v1lkis1337 — оформить US-01–10 с критериями «Дано / Когда / Тогда» в [PR №2](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/2).
+- [x] @v1lkis1337 — связать 29 сценариев с историями и именами будущих тестов в матрице.
+- [ ] @mmr1337 — проверить US-06–10, ошибки и граничные случаи, оставить ревью PR №2.
 
 ### День 5 — 18.12.2026
 
