@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TournamentLab.App/TournamentLab.App.csproj" />
+    <Project Path="src/TournamentLab.Core/TournamentLab.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TournamentLab.Tests/TournamentLab.Tests.csproj" />
+  </Folder>
+</Solution>

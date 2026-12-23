@@ -54,7 +54,7 @@ jobs:
     env:
       # Цель по покрытию строк проекта Core, в процентах: соло — 70, ПАРА — ПОСТАВЬТЕ 80.
       # Если покрытие ниже цели, в Summary появится предупреждение (сборка не падает).
-      COVERAGE_TARGET: 70
+      COVERAGE_TARGET: 80
       # Убрать приветствие и телеметрию dotnet из логов.
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
