@@ -120,8 +120,8 @@
 
 | История | Приоритет | Сценарий | Будущий автотест | Статус |
 |---|---|---|---|---|
-| US-01 | Must | TS-01 | `TournamentScenarios.TS01_CreateSwiss` | В плане |
-| US-01 | Must | TS-02 | `TournamentScenarios.TS02_BlankTitle` | В плане |
+| US-01 | Must | TS-01 | `TournamentScenarios.TS01_CreateSwiss` | Реализован |
+| US-01 | Must | TS-02 | `TournamentScenarios.TS02_BlankTitle` | Реализован |
 | US-02 | Must | TS-03 | `TournamentScenarios.TS03_Register` | В плане |
 | US-02 | Must | TS-04 | `TournamentScenarios.TS04_Duplicate` | В плане |
 | US-03 | Must | TS-05 | `TournamentScenarios.TS05_RoundReport` | В плане |
