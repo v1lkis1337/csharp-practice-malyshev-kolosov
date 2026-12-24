@@ -141,8 +141,8 @@
 | US-09 | Must | TS-19 | `TournamentScenarios.TS19_SeededBracket` | Реализован |
 | US-09 | Must | TS-20 | `TournamentScenarios.TS20_GroupPlayoff` | Реализован |
 | US-09 | Must | TS-21 | `TournamentScenarios.TS21_KnockoutDraw` | Реализован |
-| US-10 | Must | TS-22 | `TournamentScenarios.TS22_Resume` | В плане |
-| US-10 | Must | TS-23 | `TournamentScenarios.TS23_BrokenJson` | В плане |
+| US-10 | Must | TS-22 | `TournamentScenarios.TS22_Resume` | Реализован |
+| US-10 | Must | TS-23 | `TournamentScenarios.TS23_BrokenJson` | Реализован |
 | US-03 | Must | TS-24 | `TournamentScenarios.TS24_LockedFinal` | Реализован |
 | US-04 | Must | TS-25 | `TournamentScenarios.TS25_ReplayElo` | Реализован |
 | US-08 | Must | TS-26 | `TournamentScenarios.TS26_Backtrack` | Реализован |
