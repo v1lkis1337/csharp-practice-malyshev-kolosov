@@ -20,11 +20,17 @@ public sealed class SwissStrategy : IPairingStrategy
         var played = new HashSet<(Guid, Guid)>();
         foreach (var round in rounds)
         {
-            if (round.ByePlayerId is Guid skip) byes[skip]++;
+            if (round.ByePlayerId is Guid skip)
+            {
+                if (!byes.ContainsKey(skip)) throw new TournamentRuleException("Неизвестный участник пропуска тура.");
+                byes[skip]++;
+            }
             foreach (var m in round.Matches)
             {
                 if (m.Result == Outcome.Pending)
                     throw new TournamentRuleException("Сначала завершите предыдущий тур.");
+                if (!balance.ContainsKey(m.SideA) || !balance.ContainsKey(m.SideB))
+                    throw new TournamentRuleException("В матче есть неизвестный участник.");
                 balance[m.SideA]++;
                 balance[m.SideB]--;
                 played.Add((m.SideA, m.SideB));
