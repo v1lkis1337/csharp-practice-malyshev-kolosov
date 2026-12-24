@@ -111,8 +111,10 @@
 
 - [x] @v1lkis1337 — добавить запуск, примеры консоли, результаты тестов и покрытие в README [#12](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/12).
 - [x] Проверить отдельные запуски CI для исправлений [#18](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/18), [#19](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/19), [#20](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/20), [#21](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/21), [#22](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/22).
-- [ ] Провести взаимное ревью исправлений, влить одобренные PR и сверить Contributors.
-- [ ] Проверить сборку, тесты и покрытие на чистой копии итогового main после слияний.
+- [x] @v1lkis1337 одобрил PR №18–22 от @mmr1337. Все пять исправлений вошли в main 25.12.2026.
+- [x] Проверить авторство в истории main. GitHub связывает пять коммитов исправлений с @mmr1337.
+- [ ] Подтвердить отображение обоих участников в списке Contributors на главной странице.
+- [x] [Итоговая сборка main после пяти исправлений](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/actions/runs/51675571141) прошла на коммите `354e77c`. Все 115 тестов прошли без пропусков. Покрытие строк Core составило 97,2%.
 - [x] Добавить демонстрационные данные в [examples](../examples) в PR №12.
 - [ ] @mmr1337 — сверить диаграммы с кодом и подготовить резервные скриншоты.
 - [ ] @v1lkis1337 и @mmr1337 — отрепетировать доклад на 10 минут, каждому говорить минимум 3 минуты. Показать ошибку ввода, тест, покрытие и историю PR. Подготовиться к 5 минутам вопросов.
