@@ -5,6 +5,7 @@ using TournamentLab.Core.Services;
 
 var service = new TournamentService();
 Console.WriteLine("TournamentLab · Создание турнира");
+Console.WriteLine("Доступны туры в форматах 1 и 2. Данные хранятся до выхода из программы.");
 while (service.Current is null)
 {
     Console.Write("Название (Enter — выход): ");

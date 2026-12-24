@@ -1,3 +1,4 @@
+using TournamentLab.Core.Standings;
 using TournamentLab.Core.Formats;
 using TournamentLab.Core.Pairing;
 using TournamentLab.Core.Results;
@@ -12,10 +13,12 @@ public sealed partial class Tournament
             throw new TournamentRuleException("Сначала завершите все матчи текущего тура.");
         if (Stage == Stage.Finished)
             throw new TournamentRuleException("Турнир уже завершён.");
-        if (Format != TournamentFormat.RoundRobin)
-            throw new TournamentRuleException("В этой версии туры доступны только для круговой системы.");
-
-        var next = new RoundRobinStrategy().BuildRound(this, []);
+        var next = Format switch
+        {
+            TournamentFormat.Swiss => new SwissStrategy().BuildRound(this, StandingsCalculator.Build(this)),
+            TournamentFormat.RoundRobin => new RoundRobinStrategy().BuildRound(this, []),
+            _ => throw new TournamentRuleException("Плей-офф пока недоступен.")
+        };
         Rounds = Array.AsReadOnly<Round>([.. Rounds, next]);
         Stage = Stage.RoundOpen;
         return next;
