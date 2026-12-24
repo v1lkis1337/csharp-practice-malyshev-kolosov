@@ -38,6 +38,7 @@ while (true)
 {
     Console.WriteLine();
     Console.WriteLine("1 — Добавить игрока   2 — Список игроков   3 — Импорт CSV   0 — Выход");
+    Console.WriteLine("4 — Новый тур   5 — Внести счёт   6 — Исправить счёт   7 — Отчёт");
     Console.Write("Команда: ");
     var command = Console.ReadLine()?.Trim();
     try
@@ -78,6 +79,16 @@ while (true)
                 {
                     Console.WriteLine($"Не удалось прочитать файл: {error.Message}");
                 }
+                break;
+            case "4":
+                tournament.StartRound();
+                RoundMenu.Show(tournament);
+                break;
+            case "5" or "6":
+                RoundMenu.EnterScore(tournament, command == "6");
+                break;
+            case "7":
+                RoundMenu.Show(tournament);
                 break;
             default:
                 Console.WriteLine("Такой команды нет.");

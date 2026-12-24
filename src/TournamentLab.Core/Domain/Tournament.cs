@@ -4,7 +4,7 @@ namespace TournamentLab.Core.Domain;
 
 public enum Stage { Registration, RoundOpen, RoundClosed, Playoff, Finished }
 
-public sealed class Tournament
+public sealed partial class Tournament
 {
     public Tournament(string name, TournamentFormat format)
     {
