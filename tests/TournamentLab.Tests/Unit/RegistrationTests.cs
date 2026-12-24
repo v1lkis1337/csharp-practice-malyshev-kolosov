@@ -46,7 +46,9 @@ public sealed class RegistrationTests
     [Fact]
     public void Register_RejectsCyrillicDuplicate()
     {
-        cup.Register("Лис", 1500);
+        var original = cup.Register("Лис", 1500);
         Assert.Throws<TournamentRuleException>(() => cup.Register("ЛИС", 1400));
+        Assert.Same(original, Assert.Single(cup.Players));
+        Assert.Equal(1500, original.InitialRating);
     }
 }

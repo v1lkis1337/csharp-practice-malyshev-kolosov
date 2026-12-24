@@ -37,7 +37,7 @@
 | КТ5 | Влить скелет решения, проверить CI | День 6 | 21.12.2026 | 23.12.2026 | [PR №4](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/4) влит в main, CI прошёл |
 | Занятие 4 | Показать код, тесты и историю веток | Дни 6–9 | 21 или 23.12.2026 | — | Дата уточняется |
 | Разработка | Ежедневно вливать функции с тестами | Дни 6–9 | 21–24.12.2026 | — | В плане |
-| Code freeze | Проверить все Must и покрытие Core. Затем только исправления и документация | День 9 | 24.12.2026, 23:59 | — | В плане |
+| Code freeze | Проверить все Must и покрытие Core. Затем только исправления и документация | День 9 | 24.12.2026, 23:59 | 25.12.2026 | Срок пропущен. US-02–10 вошли в main после заморозки |
 | Занятие 5 и защита | README, самопроверка, доклад 10 минут и вопросы до 5 минут | День 10 | 25.12.2026 | — | Дата подтверждена |
 
 Даты второй недели рассчитаны по рабочим дням. Занятия проходят по понедельникам, средам и пятницам. Нумерацию контрольных занятий сверяем с расписанием преподавателя. Фактическую дату КТ ставим после выполнения всех её условий. До слияния одобренного плана не меняем `src/` и `tests/`.
@@ -82,13 +82,13 @@
 - [x] @v1lkis1337 — открыть PR chore/skeleton. @mmr1337 одобрил PR №4. Слияние состоялось 23.12.2026.
 - [x] @v1lkis1337 — проверить отказ при пустом названии и влить US-01 [#5](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/5).
 - [x] @v1lkis1337 — открыть [#6](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/6) для US-02 и проверить отклонение повторного ника в CI.
-- [ ] Получить одобрение и влить [#6](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/6).
+- [x] Получить одобрение и влить [#6](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/6).
 - [ ] @mmr1337 — US-06. Проверить импорт корректного CSV и отказ без частичного добавления при ошибке строки.
 
 ### День 7 — 22.12.2026
 
 - [x] @v1lkis1337 — подготовить US-03 [#7](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/7) и US-04 [#8](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/8) с тестами на недопустимый счёт и равные рейтинги Эло.
-- [ ] Получить ревью и влить обе функции.
+- [x] Получить ревью и влить обе функции.
 - [ ] @mmr1337 — US-07 и US-08 отдельными PR. Проверить пары на четырёх и пяти участниках и запрет нового тура при незакрытых матчах.
 
 ### День 8 — 23.12.2026
@@ -116,19 +116,19 @@
 
 Все истории обязательны (Must). Ветки запланированы. При открытии PR добавляем ссылку, после слияния — фактический день и статус. Для US-03 отдельно отслеживаем ввод результата и пересчёт после протеста.
 
-| Функция | История | Ветка | Ответственный | День по плану | День по факту | PR | Статус |
+| Функция | История | Ветка | Ответственный по плану | День по плану | День по факту | PR | Статус |
 |---|---|---|---|---|---|---|---|
 | Создать турнир и выбрать формат | US-01 | `feature/us-01-create` | @v1lkis1337 | 6 | 9 | [#5](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/5) | Влито 24.12.2026 |
-| Зарегистрировать уникального участника | US-02 | `feature/us-02-register` | @v1lkis1337 | 6 | — | [#6](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/6) | На ревью после проверки зависимостей |
-| Записать исход и показать отчёт тура | US-03 | `feature/us-03-result` | @v1lkis1337 | 7 | — | [#7](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/7) | На ревью после проверки зависимостей |
-| Обновить рейтинг Эло в порядке сыгранных матчей | US-04 | `feature/us-04-elo` | @v1lkis1337 | 7 | — | [#8](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/8) | На ревью после проверки зависимостей |
-| Показать очки, Бухгольца, Бергера и личную встречу | US-05 | `feature/us-05-standings` | @v1lkis1337 | 8 | — | [#9](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/9) | На ревью после проверки зависимостей |
-| Импортировать участников из CSV | US-06 | `feature/us-06-csv` | @mmr1337 | 6 | — | — | Код в ветке |
-| Составить круговое расписание без повторов | US-07 | `feature/us-07-round-robin` | @mmr1337 | 7 | — | — | Код в ветке |
-| Сформировать швейцарский тур с учётом прошлых пар и пропуска тура | US-08 | `feature/us-08-swiss` | @mmr1337 | 7 | — | [#10](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/10) | На ревью после проверки зависимостей |
-| Сформировать плей-офф с посевом отдельно или после групп | US-09 | `feature/us-09-playoff` | @mmr1337 | 8 | — | — | Код в ветке |
-| Сохранить и восстановить состояние турнира в JSON | US-10 | `feature/us-10-json` | @mmr1337 | 9 | — | [#11](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/11) | На ревью после проверки зависимостей |
-| Пересчитать турнир после протеста | US-03 | `feature/us-03-result` | @v1lkis1337 | 9 | — | [#7](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/7) | На ревью после проверки зависимостей |
+| Зарегистрировать уникального участника | US-02 | `feature/us-02-register` | @v1lkis1337 | 6 | 10 | [#6](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/6) | Влито 25.12.2026 |
+| Записать исход и показать отчёт тура | US-03 | `feature/us-03-result` | @v1lkis1337 | 7 | 10 | [#7](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/7) | Влито 25.12.2026 |
+| Обновить рейтинг Эло в порядке сыгранных матчей | US-04 | `feature/us-04-elo` | @v1lkis1337 | 7 | 10 | [#8](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/8) | Влито 25.12.2026 |
+| Показать очки, Бухгольца, Бергера и личную встречу | US-05 | `feature/us-05-standings` | @v1lkis1337 | 8 | 10 | [#9](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/9) | Влито 25.12.2026 |
+| Импортировать участников из CSV | US-06 | `feature/us-06-csv` | @mmr1337 | 6 | 10 | [#13](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/13) | Влито 25.12.2026 |
+| Составить круговое расписание без повторов | US-07 | `feature/us-07-round-robin` | @mmr1337 | 7 | 10 | [#14](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/14) | Влито 25.12.2026 |
+| Сформировать швейцарский тур с учётом прошлых пар и пропуска тура | US-08 | `feature/us-08-swiss` | @mmr1337 | 7 | 10 | [#15](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/15) | Влито 25.12.2026 |
+| Сформировать плей-офф с посевом отдельно или после групп | US-09 | `feature/us-09-playoff` | @mmr1337 | 8 | 10 | [#16](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/16) | Влито 25.12.2026 |
+| Сохранить и восстановить состояние турнира в JSON | US-10 | `feature/us-10-json` | @mmr1337 | 9 | 10 | [#11](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/11) | Влито 25.12.2026 |
+| Пересчитать турнир после протеста | US-03 | `feature/us-03-result` | @v1lkis1337 | 9 | 10 | [#7](https://github.com/v1lkis1337/csharp-practice-malyshev-kolosov/pull/7) | Влито 25.12.2026 |
 
 ## 5. Риски
 
