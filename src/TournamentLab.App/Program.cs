@@ -5,11 +5,16 @@ using TournamentLab.Core.Services;
 
 var service = new TournamentService();
 Console.WriteLine("TournamentLab · Создание турнира");
-Console.WriteLine("Данные хранятся до выхода из программы.");
+Console.WriteLine("Для загрузки введите /load вместо названия. Перед выходом сохраните турнир командой 9.");
 while (service.Current is null)
 {
     Console.Write("Название (Enter — выход): ");
     if (Console.ReadLine() is not { Length: > 0 } name) return;
+    if (name.Trim().Equals("/load", StringComparison.OrdinalIgnoreCase))
+    {
+        JsonFileStore.Execute(false, false, store => service.Load(store));
+        continue;
+    }
     Console.WriteLine("1 — Швейцарская система   2 — Круговая система");
     Console.WriteLine("3 — Плей-офф (4 игрока)   4 — Группы и плей-офф (8 игроков)");
     Console.Write("Формат: ");
@@ -33,7 +38,8 @@ while (service.Current is null)
 }
 
 var tournament = service.Current;
-Console.WriteLine($"Турнир «{tournament.Name}». Регистрация открыта.");
+Console.WriteLine($"Турнир «{tournament.Name}»");
+if (tournament.Rounds.Count > 0) RoundMenu.Show(tournament);
 
 if (tournament.GroupRounds > 0)
     Console.WriteLine("Первые четыре игрока попадут в группу A, следующие четыре — в B.");
@@ -45,6 +51,7 @@ while (true)
     Console.WriteLine();
     Console.WriteLine("1 — Добавить игрока   2 — Список игроков   3 — Импорт CSV   0 — Выход");
     Console.WriteLine("4 — Новый тур   5 — Внести счёт   6 — Исправить счёт   7 — Отчёт   8 — Таблица");
+    Console.WriteLine("9 — Сохранить JSON   10 — Загрузить JSON");
     Console.Write("Команда: ");
     var command = Console.ReadLine()?.Trim();
     try
@@ -99,6 +106,17 @@ while (true)
                 break;
             case "8":
                 RoundMenu.ShowTable(tournament);
+                break;
+            case "9":
+                JsonFileStore.Execute(true, false, service.Save);
+                break;
+            case "10":
+                JsonFileStore.Execute(false, true, store =>
+                {
+                    tournament = service.Load(store);
+                    Console.WriteLine($"Турнир «{tournament.Name}»");
+                    RoundMenu.Show(tournament);
+                });
                 break;
             default:
                 Console.WriteLine("Такой команды нет.");
