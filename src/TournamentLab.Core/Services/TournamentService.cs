@@ -19,6 +19,7 @@ public sealed class TournamentService
 
     private static readonly JsonSerializerOptions Options = new()
     {
+        AllowDuplicateProperties = false,
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true,
         WriteIndented = true
