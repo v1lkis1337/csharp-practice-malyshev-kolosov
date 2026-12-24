@@ -32,12 +32,20 @@ public sealed partial class Tournament
         if (Stage != Stage.Registration)
             throw new TournamentRuleException("Регистрация закрыта.");
 
+        int limit = Format switch
+        {
+            TournamentFormat.Playoff => 4,
+            TournamentFormat.GroupsAndPlayoff => 8,
+            _ => int.MaxValue
+        };
         var names = Players.Select(p => p.Nickname).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var added = new List<Player>();
         foreach (var (nickname, rating) in rows)
         {
             try
             {
+                if (Players.Count + added.Count >= limit)
+                    throw new TournamentRuleException($"В этом формате максимум {limit} участников.");
                 var player = ValidatePlayer(nickname, rating);
                 if (!names.Add(player.Nickname))
                     throw new TournamentRuleException($"Ник «{player.Nickname}» уже занят.");

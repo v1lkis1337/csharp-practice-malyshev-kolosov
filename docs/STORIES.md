@@ -128,7 +128,7 @@
 | US-03 | Must | TS-06 | `TournamentScenarios.TS06_InvalidScore` | Реализован |
 | US-03 | Must | TS-07 | `TournamentScenarios.TS07_Protest` | Реализован |
 | US-04 | Must | TS-08 | `TournamentScenarios.TS08_EqualElo` | Реализован |
-| US-04 | Must | TS-09 | `TournamentScenarios.TS09_Draw` | В плане |
+| US-04 | Must | TS-09 | `TournamentScenarios.TS09_Draw` | Реализован |
 | US-05 | Must | TS-10 | `TournamentScenarios.TS10_TieBreak` | Реализован |
 | US-05 | Must | TS-11 | `TournamentScenarios.TS11_HeadToHead` | Реализован |
 | US-06 | Must | TS-12 | `TournamentScenarios.TS12_ImportPlayers` | Реализован |
@@ -138,12 +138,12 @@
 | US-08 | Must | TS-16 | `TournamentScenarios.TS16_OddField` | Реализован |
 | US-08 | Must | TS-17 | `TournamentScenarios.TS17_OpenRound` | В плане |
 | US-08 | Must | TS-18 | `TournamentScenarios.TS18_NoPairing` | В плане |
-| US-09 | Must | TS-19 | `TournamentScenarios.TS19_SeededBracket` | В плане |
-| US-09 | Must | TS-20 | `TournamentScenarios.TS20_GroupPlayoff` | В плане |
-| US-09 | Must | TS-21 | `TournamentScenarios.TS21_KnockoutDraw` | В плане |
+| US-09 | Must | TS-19 | `TournamentScenarios.TS19_SeededBracket` | Реализован |
+| US-09 | Must | TS-20 | `TournamentScenarios.TS20_GroupPlayoff` | Реализован |
+| US-09 | Must | TS-21 | `TournamentScenarios.TS21_KnockoutDraw` | Реализован |
 | US-10 | Must | TS-22 | `TournamentScenarios.TS22_Resume` | В плане |
 | US-10 | Must | TS-23 | `TournamentScenarios.TS23_BrokenJson` | В плане |
-| US-03 | Must | TS-24 | `TournamentScenarios.TS24_LockedFinal` | В плане |
+| US-03 | Must | TS-24 | `TournamentScenarios.TS24_LockedFinal` | Реализован |
 | US-04 | Must | TS-25 | `TournamentScenarios.TS25_ReplayElo` | Реализован |
 | US-08 | Must | TS-26 | `TournamentScenarios.TS26_Backtrack` | В плане |
 | US-03 | Must | TS-27 | `TournamentScenarios.TS27_RebuildStandings` | Реализован |
