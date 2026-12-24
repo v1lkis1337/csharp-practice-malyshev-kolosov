@@ -4,7 +4,7 @@ namespace TournamentLab.Core.Results;
 
 public static class MatchScore
 {
-    public static Outcome Parse(string score) => score.Trim() switch
+    public static Outcome Parse(string? score) => score?.Trim() switch
     {
         "1:0" => Outcome.SideAWins,
         "0:1" => Outcome.SideBWins,
