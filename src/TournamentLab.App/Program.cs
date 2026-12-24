@@ -5,13 +5,13 @@ using TournamentLab.Core.Services;
 
 var service = new TournamentService();
 Console.WriteLine("TournamentLab · Создание турнира");
-Console.WriteLine("Доступны туры в форматах 1 и 2. Данные хранятся до выхода из программы.");
+Console.WriteLine("Данные хранятся до выхода из программы.");
 while (service.Current is null)
 {
     Console.Write("Название (Enter — выход): ");
     if (Console.ReadLine() is not { Length: > 0 } name) return;
     Console.WriteLine("1 — Швейцарская система   2 — Круговая система");
-    Console.WriteLine("3 — Плей-офф              4 — Группы и плей-офф");
+    Console.WriteLine("3 — Плей-офф (4 игрока)   4 — Группы и плей-офф (8 игроков)");
     Console.Write("Формат: ");
     if (Console.ReadLine() is not string choice) return;
     try
@@ -34,6 +34,11 @@ while (service.Current is null)
 
 var tournament = service.Current;
 Console.WriteLine($"Турнир «{tournament.Name}». Регистрация открыта.");
+
+if (tournament.GroupRounds > 0)
+    Console.WriteLine("Первые четыре игрока попадут в группу A, следующие четыре — в B.");
+if (tournament.Format == TournamentFormat.Playoff)
+    Console.WriteLine("Посев по рейтингу, при равенстве по ID. Полуфиналы 1–4 и 2–3.");
 
 while (true)
 {

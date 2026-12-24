@@ -12,7 +12,8 @@ internal static class RoundMenu
         int index = 0;
         foreach (var round in cup.Rounds)
         {
-            Console.WriteLine($"Тур {round.Number}");
+            Console.WriteLine(cup.IsKnockout(round.Number)
+                ? (round.Matches.Count == 1 ? "Финал" : "Полуфиналы") : $"Тур {round.Number}");
             var current = EloCalculator.AfterRound(cup, round.Number);
             foreach (var match in round.Matches)
             {
@@ -27,16 +28,32 @@ internal static class RoundMenu
             if (round.ByePlayerId is Guid id)
                 Console.WriteLine($"  Свободный тур: {names[id]} (+1 очко)");
         }
+        if (cup.Champion is Guid winner) Console.WriteLine($"Чемпион — {names[winner]}");
         if (cup.Stage == Stage.Finished) Console.WriteLine("Турнир завершён.");
     }
 
     public static void ShowTable(Tournament cup)
     {
         var names = cup.Players.ToDictionary(p => p.Id, p => p.Nickname);
-        Console.WriteLine("Место | Ник | Очки | Бухгольц | Бергер | Эло");
-        int place = 0;
-        foreach (var row in StandingsCalculator.Build(cup))
-            Console.WriteLine($"{++place} | {names[row.PlayerId]} | {row.Points:0.##} | {row.Buchholz:0.##} | {row.Berger:0.##} | {row.Rating}");
+        if (cup.GroupRounds > 0)
+        {
+            Console.WriteLine("Группа A");
+            Print(cup.GroupTable(0));
+            Console.WriteLine("Группа B");
+            Print(cup.GroupTable(1));
+            if (cup.Rounds.Count <= cup.GroupRounds) return;
+            Console.WriteLine("Плей-офф");
+        }
+        Print(StandingsCalculator.Build(cup));
+        if (cup.Champion is Guid winner) Console.WriteLine($"Чемпион — {names[winner]}");
+
+        void Print(IReadOnlyList<Standing> rows)
+        {
+            Console.WriteLine("Место | Ник | Очки | Бухгольц | Бергер | Эло");
+            int place = 0;
+            foreach (var row in rows)
+                Console.WriteLine($"{++place} | {names[row.PlayerId]} | {row.Points:0.##} | {row.Buchholz:0.##} | {row.Berger:0.##} | {row.Rating}");
+        }
     }
 
     public static void EnterScore(Tournament cup, bool correction)
@@ -48,7 +65,8 @@ internal static class RoundMenu
             cup.Rounds.SelectMany(r => r.Matches).ElementAtOrDefault(number - 1) is not Match match)
             throw new TournamentRuleException("Нет матча с таким номером.");
 
-        Console.Write("Счёт (1:0, 0:1, =): ");
+        var round = cup.Rounds.Single(r => r.Matches.Contains(match));
+        Console.Write(cup.IsKnockout(round.Number) ? "Счёт (1:0, 0:1): " : "Счёт (1:0, 0:1, =): ");
         if (Console.ReadLine() is not string score) return;
         if (correction)
         {

@@ -8,7 +8,12 @@ public static class StandingsCalculator
     public static IReadOnlyList<Standing> Build(Tournament cup)
     {
         var ratings = EloCalculator.AfterRound(cup, cup.Rounds.Count);
-        return Rank(ratings, cup.Rounds);
+        if (cup.GroupRounds == 0) return Rank(ratings, cup.Rounds);
+        if (cup.Rounds.Count <= cup.GroupRounds)
+            return cup.GroupTable(0).Concat(cup.GroupTable(1)).ToArray();
+        var bracket = cup.Rounds.Skip(cup.GroupRounds).ToArray();
+        var qualified = bracket[0].Matches.SelectMany(m => new[] { m.SideA, m.SideB });
+        return Rank(qualified.ToDictionary(id => id, id => ratings[id]), bracket);
     }
 
     public static IReadOnlyList<Standing> Rank(IReadOnlyDictionary<Guid, long> ratings,
