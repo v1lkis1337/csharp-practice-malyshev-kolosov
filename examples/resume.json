@@ -1,0 +1,48 @@
+{
+  "Version": 1,
+  "Name": "Winter Cup",
+  "Format": 1,
+  "Stage": 1,
+  "Players": [
+    {
+      "Id": "e14797e4-1ac1-4e7e-a778-41bbf7b1c580",
+      "Nickname": "A",
+      "InitialRating": 1500
+    },
+    {
+      "Id": "18d4bb3c-ad72-4d9b-abaf-70d000e71ef2",
+      "Nickname": "B",
+      "InitialRating": 1500
+    },
+    {
+      "Id": "4977b59c-3835-4ba6-bbe8-e24a1676ec12",
+      "Nickname": "C",
+      "InitialRating": 1500
+    },
+    {
+      "Id": "fa18c0fa-26c8-42e9-9fde-109eba9e5d05",
+      "Nickname": "D",
+      "InitialRating": 1500
+    }
+  ],
+  "Rounds": [
+    {
+      "Number": 1,
+      "Matches": [
+        {
+          "Id": "645fb947-805a-46fe-84e7-fbc0b396836b",
+          "SideA": "e14797e4-1ac1-4e7e-a778-41bbf7b1c580",
+          "SideB": "18d4bb3c-ad72-4d9b-abaf-70d000e71ef2",
+          "Result": 1
+        },
+        {
+          "Id": "71ec49e1-a7d0-4936-bf5d-1ee671eb4216",
+          "SideA": "4977b59c-3835-4ba6-bbe8-e24a1676ec12",
+          "SideB": "fa18c0fa-26c8-42e9-9fde-109eba9e5d05",
+          "Result": 0
+        }
+      ],
+      "ByePlayerId": null
+    }
+  ]
+}
