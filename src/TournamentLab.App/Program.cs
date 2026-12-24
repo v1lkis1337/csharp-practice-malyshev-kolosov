@@ -32,3 +32,44 @@ while (service.Current is null)
 
 var tournament = service.Current;
 Console.WriteLine($"Турнир «{tournament.Name}». Регистрация открыта.");
+
+while (true)
+{
+    Console.WriteLine();
+    Console.WriteLine("1 — Добавить игрока   2 — Список игроков   0 — Выход");
+    Console.Write("Команда: ");
+    var command = Console.ReadLine()?.Trim();
+    try
+    {
+        switch (command)
+        {
+            case null or "0":
+                return;
+            case "1":
+                Console.Write("Ник: ");
+                if (Console.ReadLine() is not string nick) return;
+                Console.Write("Рейтинг (Enter — 1500): ");
+                if (Console.ReadLine() is not string input) return;
+                if (!int.TryParse(input.Trim() is "" ? "1500" : input, out var rating))
+                {
+                    Console.WriteLine("Введите целое число.");
+                    break;
+                }
+                var player = tournament.Register(nick, rating);
+                Console.WriteLine($"Добавлен {player.Nickname} ({player.InitialRating}).");
+                break;
+            case "2":
+                Console.WriteLine($"Участников: {tournament.Players.Count}");
+                foreach (var p in tournament.Players)
+                    Console.WriteLine($"{p.Nickname} · {p.InitialRating}");
+                break;
+            default:
+                Console.WriteLine("Такой команды нет.");
+                break;
+        }
+    }
+    catch (TournamentRuleException error)
+    {
+        Console.WriteLine(error.Message);
+    }
+}
