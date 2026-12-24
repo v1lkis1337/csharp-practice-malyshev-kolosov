@@ -21,7 +21,8 @@ public sealed partial class Tournament
         if (data.Players.Length > 0)
         {
             cup.RegisterBatch(data.Players.Select(p => (p.Nickname, p.InitialRating)));
-            cup.Players = Array.AsReadOnly(data.Players);
+            cup.Players = Array.AsReadOnly(data.Players
+                .Select(p => p with { Nickname = p.Nickname.Trim() }).ToArray());
         }
 
         var opponents = new HashSet<(Guid, Guid)>();
