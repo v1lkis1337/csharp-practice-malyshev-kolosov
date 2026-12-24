@@ -131,8 +131,8 @@
 | US-04 | Must | TS-09 | `TournamentScenarios.TS09_Draw` | В плане |
 | US-05 | Must | TS-10 | `TournamentScenarios.TS10_TieBreak` | В плане |
 | US-05 | Must | TS-11 | `TournamentScenarios.TS11_HeadToHead` | В плане |
-| US-06 | Must | TS-12 | `TournamentScenarios.TS12_ImportPlayers` | В плане |
-| US-06 | Must | TS-13 | `TournamentScenarios.TS13_AtomicImport` | В плане |
+| US-06 | Must | TS-12 | `TournamentScenarios.TS12_ImportPlayers` | Реализован |
+| US-06 | Must | TS-13 | `TournamentScenarios.TS13_AtomicImport` | Реализован |
 | US-07 | Must | TS-14 | `TournamentScenarios.TS14_RoundRobin` | В плане |
 | US-08 | Must | TS-15 | `TournamentScenarios.TS15_NoRematch` | В плане |
 | US-08 | Must | TS-16 | `TournamentScenarios.TS16_OddField` | В плане |

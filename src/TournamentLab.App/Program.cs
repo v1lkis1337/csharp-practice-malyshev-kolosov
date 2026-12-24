@@ -1,3 +1,4 @@
+using TournamentLab.Core.Storage;
 using TournamentLab.Core.Domain;
 using TournamentLab.Core.Formats;
 using TournamentLab.Core.Services;
@@ -36,7 +37,7 @@ Console.WriteLine($"Турнир «{tournament.Name}». Регистрация �
 while (true)
 {
     Console.WriteLine();
-    Console.WriteLine("1 — Добавить игрока   2 — Список игроков   0 — Выход");
+    Console.WriteLine("1 — Добавить игрока   2 — Список игроков   3 — Импорт CSV   0 — Выход");
     Console.Write("Команда: ");
     var command = Console.ReadLine()?.Trim();
     try
@@ -62,6 +63,21 @@ while (true)
                 Console.WriteLine($"Участников: {tournament.Players.Count}");
                 foreach (var p in tournament.Players)
                     Console.WriteLine($"{p.Nickname} · {p.InitialRating}");
+                break;
+            case "3":
+                Console.Write("Путь к CSV: ");
+                if (Console.ReadLine() is not string path) return;
+                try
+                {
+                    var csv = File.ReadAllText(path.Trim().Trim('"'));
+                    var count = CsvImporter.Import(tournament, csv);
+                    Console.WriteLine($"Добавлено игроков: {count}");
+                }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException
+                                               or ArgumentException or NotSupportedException)
+                {
+                    Console.WriteLine($"Не удалось прочитать файл: {error.Message}");
+                }
                 break;
             default:
                 Console.WriteLine("Такой команды нет.");
