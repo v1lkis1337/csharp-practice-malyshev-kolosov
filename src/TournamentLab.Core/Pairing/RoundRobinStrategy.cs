@@ -13,6 +13,9 @@ public sealed class RoundRobinStrategy : IPairingStrategy
         if (players.Count < 2)
             throw new TournamentRuleException("Нужно хотя бы два участника.");
 
+        if (players.Select(p => p.Id).Distinct().Count() != players.Count)
+            throw new TournamentRuleException("Повтор участника в круговом расписании.");
+
         // Фиксируем первого игрока, остальных размещаем на кольце нечётной длины.
         var ring = players.Skip(1).Select(p => (Guid?)p.Id).ToList();
         if (players.Count % 2 != 0) ring.Add(null);
