@@ -96,7 +96,7 @@
 | TS-08 | US-04 | Позитивный | Оба имеют 1500 | A побеждает B | Рейтинги 1516 и 1484 при K=32 |
 | TS-09 | US-04 | Граничный | Оба имеют 1500 | Внести ничью в группе | Оба остаются на 1500 и получают по 0,5 очка |
 | TS-10 | US-05 | Позитивный | A победил B, B победил C, C победил A, A победил D, B победил D | Построить промежуточную таблицу | У A и B по 2 очка и Бухгольц 3. Бергер A равен 2, B равен 1. A выше B |
-| TS-11 | US-05 | Граничный | Круговой турнир, победители слева. A–B, A–C, D–A, E–A, B–C, B–D, E–B, C–D, E–C, D–E. ID игрока B меньше ID игрока A | Построить таблицу | У A и B по 2 очка, Бухгольц 8, Бергер 3. A выше B по личной встрече. Итог E, D, A, B, C |
+| TS-11 | US-05 | Граничный | Круговой турнир, победители слева. A–B, A–C, D–A, E–A, B–C, B–D, E–B, C–D, E–C, D–E. ID игрока B меньше ID игрока A | Построить таблицу по сыгранным матчам без бонусов за пропуски | У A и B по 2 очка, Бухгольц 8, Бергер 3. A выше B по личной встрече. Итог E, D, A, B, C |
 | TS-12 | US-06 | Позитивный | Список пуст | Импортировать Neo,1500 и Max,1400 с заголовком | Два игрока с указанными рейтингами |
 | TS-13 | US-06 | Негативный | Список пуст | Передать заголовок, Neo,1500 и Max,abc | Ошибка строки 3, добавлено 0 игроков |
 | TS-14 | US-07 | Позитивный | Четыре игрока | Составить круговое расписание | 3 тура по 2 матча, 6 различных пар |
@@ -124,13 +124,13 @@
 | US-01 | Must | TS-02 | `TournamentScenarios.TS02_BlankTitle` | Реализован |
 | US-02 | Must | TS-03 | `TournamentScenarios.TS03_Register` | Реализован |
 | US-02 | Must | TS-04 | `TournamentScenarios.TS04_Duplicate` | Реализован |
-| US-03 | Must | TS-05 | `TournamentScenarios.TS05_RoundReport` | В плане |
+| US-03 | Must | TS-05 | `TournamentScenarios.TS05_RoundReport` | Реализован |
 | US-03 | Must | TS-06 | `TournamentScenarios.TS06_InvalidScore` | Реализован |
-| US-03 | Must | TS-07 | `TournamentScenarios.TS07_Protest` | В плане |
+| US-03 | Must | TS-07 | `TournamentScenarios.TS07_Protest` | Реализован |
 | US-04 | Must | TS-08 | `TournamentScenarios.TS08_EqualElo` | Реализован |
 | US-04 | Must | TS-09 | `TournamentScenarios.TS09_Draw` | В плане |
-| US-05 | Must | TS-10 | `TournamentScenarios.TS10_TieBreak` | В плане |
-| US-05 | Must | TS-11 | `TournamentScenarios.TS11_HeadToHead` | В плане |
+| US-05 | Must | TS-10 | `TournamentScenarios.TS10_TieBreak` | Реализован |
+| US-05 | Must | TS-11 | `TournamentScenarios.TS11_HeadToHead` | Реализован |
 | US-06 | Must | TS-12 | `TournamentScenarios.TS12_ImportPlayers` | Реализован |
 | US-06 | Must | TS-13 | `TournamentScenarios.TS13_AtomicImport` | Реализован |
 | US-07 | Must | TS-14 | `TournamentScenarios.TS14_RoundRobin` | Реализован |
@@ -146,6 +146,6 @@
 | US-03 | Must | TS-24 | `TournamentScenarios.TS24_LockedFinal` | В плане |
 | US-04 | Must | TS-25 | `TournamentScenarios.TS25_ReplayElo` | Реализован |
 | US-08 | Must | TS-26 | `TournamentScenarios.TS26_Backtrack` | В плане |
-| US-03 | Must | TS-27 | `TournamentScenarios.TS27_RebuildStandings` | В плане |
+| US-03 | Must | TS-27 | `TournamentScenarios.TS27_RebuildStandings` | Реализован |
 | US-08 | Must | TS-28 | `TournamentScenarios.TS28_RotateBye` | В плане |
 | US-08 | Must | TS-29 | `TournamentScenarios.TS29_ScoreGroups` | В плане |
