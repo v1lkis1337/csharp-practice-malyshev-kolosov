@@ -38,7 +38,7 @@ while (true)
 {
     Console.WriteLine();
     Console.WriteLine("1 — Добавить игрока   2 — Список игроков   3 — Импорт CSV   0 — Выход");
-    Console.WriteLine("4 — Новый тур   5 — Внести счёт   6 — Исправить счёт   7 — Отчёт");
+    Console.WriteLine("4 — Новый тур   5 — Внести счёт   6 — Исправить счёт   7 — Отчёт   8 — Таблица");
     Console.Write("Команда: ");
     var command = Console.ReadLine()?.Trim();
     try
@@ -90,6 +90,9 @@ while (true)
                 break;
             case "7":
                 RoundMenu.Show(tournament);
+                break;
+            case "8":
+                RoundMenu.ShowTable(tournament);
                 break;
             default:
                 Console.WriteLine("Такой команды нет.");
