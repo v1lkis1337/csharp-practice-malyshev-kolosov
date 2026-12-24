@@ -5,7 +5,10 @@ namespace TournamentLab.Core.Pairing;
 
 public sealed class SwissStrategy : IPairingStrategy
 {
-    public Round BuildRound(Tournament tournament, IReadOnlyList<Standing> standings)
+    public Round BuildRound(Tournament tournament, IReadOnlyList<Standing> standings) =>
+        Build(tournament.Rounds, standings);
+
+    public static Round Build(IReadOnlyList<Round> rounds, IReadOnlyList<Standing> standings)
     {
         if (standings.Count < 2)
             throw new TournamentRuleException("Нужно хотя бы два участника.");
@@ -15,7 +18,7 @@ public sealed class SwissStrategy : IPairingStrategy
         var balance = order.ToDictionary(id => id, _ => 0);
         var byes = order.ToDictionary(id => id, _ => 0);
         var played = new HashSet<(Guid, Guid)>();
-        foreach (var round in tournament.Rounds)
+        foreach (var round in rounds)
         {
             if (round.ByePlayerId is Guid skip) byes[skip]++;
             foreach (var m in round.Matches)
@@ -36,7 +39,7 @@ public sealed class SwissStrategy : IPairingStrategy
         foreach (var bye in candidates)
         {
             if (TryPair(order.Where(id => id != bye).ToArray()))
-                return new Round(tournament.Rounds.Count + 1, pairs.AsReadOnly(), bye);
+                return new Round(rounds.Count + 1, pairs.AsReadOnly(), bye);
         }
         throw new TournamentRuleException("Нельзя составить полный тур без повторных встреч.");
 
