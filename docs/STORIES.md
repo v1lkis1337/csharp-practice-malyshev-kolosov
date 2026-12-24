@@ -127,7 +127,7 @@
 | US-03 | Must | TS-05 | `TournamentScenarios.TS05_RoundReport` | В плане |
 | US-03 | Must | TS-06 | `TournamentScenarios.TS06_InvalidScore` | Реализован |
 | US-03 | Must | TS-07 | `TournamentScenarios.TS07_Protest` | В плане |
-| US-04 | Must | TS-08 | `TournamentScenarios.TS08_EqualElo` | В плане |
+| US-04 | Must | TS-08 | `TournamentScenarios.TS08_EqualElo` | Реализован |
 | US-04 | Must | TS-09 | `TournamentScenarios.TS09_Draw` | В плане |
 | US-05 | Must | TS-10 | `TournamentScenarios.TS10_TieBreak` | В плане |
 | US-05 | Must | TS-11 | `TournamentScenarios.TS11_HeadToHead` | В плане |
@@ -144,7 +144,7 @@
 | US-10 | Must | TS-22 | `TournamentScenarios.TS22_Resume` | В плане |
 | US-10 | Must | TS-23 | `TournamentScenarios.TS23_BrokenJson` | В плане |
 | US-03 | Must | TS-24 | `TournamentScenarios.TS24_LockedFinal` | В плане |
-| US-04 | Must | TS-25 | `TournamentScenarios.TS25_ReplayElo` | В плане |
+| US-04 | Must | TS-25 | `TournamentScenarios.TS25_ReplayElo` | Реализован |
 | US-08 | Must | TS-26 | `TournamentScenarios.TS26_Backtrack` | В плане |
 | US-03 | Must | TS-27 | `TournamentScenarios.TS27_RebuildStandings` | В плане |
 | US-08 | Must | TS-28 | `TournamentScenarios.TS28_RotateBye` | В плане |

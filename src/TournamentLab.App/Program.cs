@@ -62,8 +62,9 @@ while (true)
                 break;
             case "2":
                 Console.WriteLine($"Участников: {tournament.Players.Count}");
+                var ratings = TournamentLab.Core.Results.EloCalculator.AfterRound(tournament, tournament.Rounds.Count);
                 foreach (var p in tournament.Players)
-                    Console.WriteLine($"{p.Nickname} · {p.InitialRating}");
+                    Console.WriteLine($"{p.Nickname} · Эло {ratings[p.Id]} (старт {p.InitialRating})");
                 break;
             case "3":
                 Console.Write("Путь к CSV: ");
